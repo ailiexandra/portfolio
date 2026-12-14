@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио дизайнера</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0a;
+            color: #f0f0f0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ===== ДЕКОРАТИВНЫЕ ЭЛЕМЕНТЫ ФОНА ===== */
+        .bg-decorations {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .crystal {
+            position: absolute;
+            width: 0;
+            height: 0;
+        }
+
+        .crystal-1 {
+            top: 15%;
+            left: 3%;
+            border-left: 11px solid transparent;
+            border-right: 11px solid transparent;
+            border-bottom: 28px solid #a78bfa;
+            filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.5));
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .crystal-1::after {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: -7px;
+            border-left: 7px solid transparent;
+            border-right: 7px solid transparent;
+            border-bottom: 20px solid #c4b5fd;
+        }
+
+        .crystal-2 {
+            top: 55%;
+            right: 4%;
+            border-left: 14px solid transparent;
+            border-right: 14px solid transparent;
+            border-bottom: 34px solid #a78bfa;
+            filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.4));
+            animation: float 7s ease-in-out infinite 1s;
+        }
+
+        .crystal-2::after {
+            content: '';
+            position: absolute;
+            top: 7px;
+            left: -8px;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 23px solid #8b5cf6;
+        }
+
+        .crystal-3 {
+            top: 8%;
+            left: 6%;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 22px solid #f9a8d4;
+            filter: drop-shadow(0 0 6px rgba(249, 168, 212, 0.5));
+            animation: float 5s ease-in-out infinite 0.5s;
+        }
+
+        .crystal-3::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: -4px;
+            border-left: 4px solid transparent;
+            border-right: 4px solid transparent;
+            border-bottom: 14px solid #fbcfe8;
+        }
+
+        .crystal-4 {
+            bottom: 20%;
+            left: 2%;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 26px solid #a78bfa;
+            filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.4));
+            animation: float 8s ease-in-out infinite 2s;
+        }
+
+        .crystal-5 {
+            top: 30%;
+            right: 2%;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-bottom: 30px solid #c4b5fd;
+            filter: drop-shadow(0 0 8px rgba(196, 181, 253, 0.4));
+            animation: float 6.5s ease-in-out infinite 1.5s;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 44px;
+            color: #f9a8d4;
+            animation: float 5s ease-in-out infinite;
+            filter: drop-shadow(0 0 8px rgba(249, 168, 212, 0.4));
+        }
+
+        .heart-1 { top: 20%; right: 8%; font-size: 54px; animation-delay: 0s; }
+        .heart-2 { top: 60%; left: 2%; font-size: 40px; animation-delay: 1s; }
+        .heart-3 { bottom: 15%; right: 3%; font-size: 50px; animation-delay: 2s; }
+        .heart-4 { top: 45%; right: 12%; font-size: 38px; animation-delay: 0.5s; }
+        .heart-5 { bottom: 30%; left: 5%; font-size: 46px; animation-delay: 1.5s; }
+
+        .star {
+            position: absolute;
+            color: #a78bfa;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        .star-1 { top: 12%; left: 25%; font-size: 34px; animation-delay: 0s; color: #fbbf24; }
+        .star-2 { top: 25%; right: 20%; font-size: 26px; animation-delay: 1s; color: #a78bfa; }
+        .star-3 { top: 8%; right: 30%; font-size: 30px; animation-delay: 2s; color: #34d399; }
+        .star-4 { bottom: 25%; left: 20%; font-size: 38px; animation-delay: 0.5s; color: #f9a8d4; }
+        .star-5 { top: 50%; left: 15%; font-size: 22px; animation-delay: 1.5s; color: #a78bfa; }
+        .star-6 { bottom: 10%; right: 15%; font-size: 42px; animation-delay: 2.5s; color: #fbbf24; }
+        .star-7 { top: 35%; left: 40%; font-size: 20px; animation-delay: 0.8s; color: #34d399; }
+        .star-8 { bottom: 40%; right: 25%; font-size: 30px; animation-delay: 1.2s; color: #a78bfa; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.7); }
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 60px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .logo span {
+            color: #a78bfa;
+        }
+
+        .header-info {
+            text-align: center;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.6;
+        }
+
+        .header-info strong {
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 500;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #a78bfa;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 100px 60px 80px;
+        }
+
+        .hero h1 {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 72px;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 50px;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: #a78bfa;
+            color: #0a0a0a;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: #c4b5fd;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(167, 139, 250, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #a78bfa;
+            border: 1px solid #a78bfa;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(167, 139, 250, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* ===== WORKS SECTION ===== */
+        .works-section {
+            position: relative;
+            z-index: 10;
+            padding: 60px;
+        }
+
+        .works-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .works-header h2 {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .works-header h2 span {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.5);
+            margin-left: 15px;
+        }
+
+        .works-nav {
+            display: flex;
+            gap: 12px;
+        }
+
+        .works-nav button {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: transparent;
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .works-nav button:hover {
+            border-color: #a78bfa;
+            background: rgba(167, 139, 250, 0.1);
+        }
+
+        .works-slider {
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 20px 0;
+            scrollbar-width: thin;
+            scrollbar-color: #a78bfa transparent;
+        }
+
+        .works-slider::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .works-slider::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 3px;
+        }
+
+        .works-slider::-webkit-scrollbar-thumb {
+            background: #a78bfa;
+            border-radius: 3px;
+        }
+
+        .work-card {
+            min-width: 380px;
+            height: 500px;
+            background: #111;
+            border-radius: 20px;
+            overflow: hidden;
+            flex-shrink: 0;
+            transition: transform 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .work-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .work-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about-section {
+            position: relative;
+            z-index: 10;
+            padding: 80px 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-section h2 {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .about-text {
+            font-size: 18px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+        }
+
+        .about-text .highlight {
+            color: #f9a8d4;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        footer a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: #a78bfa;
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: #1a1a1a;
+            border-radius: 24px;
+            padding: 50px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            border: 1px solid rgba(167, 139, 250, 0.2);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: transparent;
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            border-color: #f9a8d4;
+            color: #f9a8d4;
+        }
+
+        .modal h3 {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .modal p {
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+        }
+
+        .contact-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(167, 139, 250, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-info .label {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .contact-info .value {
+            font-size: 15px;
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .modal-order-btn {
+            width: 100%;
+            margin-top: 30px;
+            padding: 16px;
+            border-radius: 50px;
+            background: #a78bfa;
+            color: #0a0a0a;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .modal-order-btn:hover {
+            background: #c4b5fd;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(167, 139, 250, 0.3);
+        }
+
+        /* ===== ЛАЙТБОКС (просмотр работы) ===== */
+        .lightbox-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            cursor: zoom-out;
+        }
+
+        .lightbox-overlay.active {
+            display: flex;
+        }
+
+        .lightbox-overlay img {
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: 20px;
+            box-shadow: 0 20px 80px rgba(0, 0, 0, 0.6);
+            cursor: default;
+            animation: lightboxIn 0.3s ease;
+        }
+
+        @keyframes lightboxIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(0, 0, 0, 0.4);
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 2001;
+        }
+
+        .lightbox-close:hover {
+            border-color: #f9a8d4;
+            color: #f9a8d4;
+            transform: rotate(90deg);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .hero, .works-section, .about-section {
+                padding: 40px 20px;
+            }
+
+            .about-section {
+                grid-template-columns: 1fr;
+            }
+
+            .about-section h2 {
+                font-size: 30px;
+            }
+
+            .work-card {
+                min-width: 300px;
+                height: 400px;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+                padding: 20px;
+            }
+
+            .lightbox-overlay {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Фоновые декорации -->
+    <div class="bg-decorations">
+        <!-- Кристаллы -->
+        <div class="crystal crystal-1"></div>
+        <div class="crystal crystal-2"></div>
+        <div class="crystal crystal-3"></div>
+        <div class="crystal crystal-4"></div>
+        <div class="crystal crystal-5"></div>
+
+        <!-- Сердечки -->
+        <div class="heart heart-1">♥</div>
+        <div class="heart heart-2">♥</div>
+        <div class="heart heart-3">♥</div>
+        <div class="heart heart-4">♥</div>
+        <div class="heart heart-5">♥</div>
+
+        <!-- Звёздочки -->
+        <div class="star star-1">✦</div>
+        <div class="star star-2">✧</div>
+        <div class="star star-3">✦</div>
+        <div class="star star-4">✧</div>
+        <div class="star star-5">✦</div>
+        <div class="star star-6">✧</div>
+        <div class="star star-7">✦</div>
+        <div class="star star-8">✧</div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">портфолио<span>*</span></div>
+        <div class="header-info">
+            <strong>3 курс РГПУ им. А. И. Герцена</strong><br>
+            Информационные технологии в дизайне
+        </div>
+        <nav>
+            <a href="#works">Мои работы</a>
+            <a href="#about">Немного обо мне</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Создаю дизайн.</h1>
+        <p>Люблю превращать свои задумки в креативные работы.</p>
+        <div class="hero-buttons">
+            <a href="#works" class="btn btn-primary">Смотреть работы ↓</a>
+            <button class="btn btn-secondary" onclick="openModal()">Заказать дизайн ✦</button>
+        </div>
+    </section>
+
+    <!-- Works -->
+    <section class="works-section" id="works">
+        <div class="works-header">
+            <h2>Мои работы <span>15 проектов</span></h2>
+            <div class="works-nav">
+                <button onclick="scrollWorks(-1)">←</button>
+                <button onclick="scrollWorks(1)">→</button>
+            </div>
+        </div>
+        <div class="works-slider" id="worksSlider">
+            <div class="work-card">
+                <img src="alf2-mwlxupfx.webp" alt="Азбука" loading="lazy">
+            </div>
+            <div class="work-card">
+                <img src="analiticheskiy-risunok-mwly0k20.webp" alt="Аналитический рисунок" loading="lazy">
+            </div>
+            <div class="work-card">
+                <img src="frame-1-mwlxuprl.webp" alt="Кадры 01" loading="lazy">
+            </div>
+            <div class="work-card">
+                <img src="frame-1-mwlxurfm.webp" alt="Кадры 02" loading="lazy">
+            </div>
+            <div class="work-card">
+                <img src="frame-2-mwlxupdm.webp" alt="Кадры 03" loading="lazy">
+            </div>
+            <div class="work-card">
+                <img src="Frame 3.png" alt="Кадры 04" loading="lazy">
+            </div>
+            <div class="work-card">
+                <img src="group-1-mwlxup43.webp" alt="Композиция — группа 01" loading="lazy">
+            </div>
+            <div class="work-card">
+                <img src="group-67-mwly6n8e.webp" alt="Композиция — группа 02" loading="lazy">
+            </div>
+            <div class="work-card">
+                <img src="little-nightmares-mwly76pn.webp" alt="Little Nightmares" loading="lazy">
+            </div>
+            <div class="work-card">
+                <img src="natyurmort-mwlxzm8s.webp" alt="Натюрморт" loading="lazy">
+            </div>
+            <div class="work-card">
+                <img src="пере.png" alt="Перерисовка" loading="lazy">
+            </div>
+            <div class="work-card">
+                <img src="photo-2025-05-29-18-17-39-mwly05y7.webp" alt="Фото 01" loading="lazy">
+            </div>
+            <div class="work-card">
+                <img src="саша медведева итвд 1.2.jpg" alt="ITVD 1-2" loading="lazy">
+            </div>
+            <div class="work-card">
+                <img src="1.jpg" alt="Работа 01" loading="lazy">
+            </div>
+            <div class="work-card">
+                <img src="2.png" alt="Работа 02" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about-section" id="about">
+        <h2>Дизайн и немного<br>обо мне.</h2>
+        <div class="about-text">
+            <p>Учусь на 3 курсе РГПУ им. А. И. Герцена по направлению «Информационные технологии в дизайне». Пробую разные приёмы, работаю с цветом, композицией и типографикой.</p>
+            <p class="highlight">А ещё я люблю вязать. Мне нравится, когда из отдельных петель постепенно складывается что-то цельное.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <span>Портфолио дизайнера · 2026</span>
+        <a href="#works">К работам</a>
+        <span>Сайт сделан с ♥</span>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="contactModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <h3>Связаться со мной</h3>
+            <p>Хотите заказать дизайн или иллюстрацию? Напишите мне любым удобным способом!</p>
+
+            <div class="contact-item">
+                <div class="contact-icon">✉</div>
+                <div class="contact-info">
+                    <div class="label">Email</div>
+                    <div class="value">design.studio@mail.ru</div>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">💬</div>
+                <div class="contact-info">
+                    <div class="label">Telegram</div>
+                    <div class="value">@creative_designer</div>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">📱</div>
+                <div class="contact-info">
+                    <div class="label">Телефон</div>
+                    <div class="value">+7 (999) 123-45-67</div>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">🎨</div>
+                <div class="contact-info">
+                    <div class="label">Behance</div>
+                    <div class="value">behance.net/creative-design</div>
+                </div>
+            </div>
+
+            <button class="modal-order-btn" onclick="closeModal()">Отлично, напишу! ✦</button>
+        </div>
+    </div>
+
+    <!-- Лайтбокс для просмотра работ -->
+    <div class="lightbox-overlay" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+        <img src="" alt="" id="lightboxImg">
+    </div>
+
+    <script>
+        // Скролл работ
+        function scrollWorks(direction) {
+            const slider = document.getElementById('worksSlider');
+            const scrollAmount = 410;
+            slider.scrollBy({
+                left: direction * scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+
+        // Модальное окно
+        function openModal() {
+            document.getElementById('contactModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('contactModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Лайтбокс
+        function openLightbox(src, alt) {
+            const img = document.getElementById('lightboxImg');
+            img.src = src;
+            img.alt = alt;
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Клик по карточке открывает лайтбокс
+        document.querySelectorAll('.work-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const img = this.querySelector('img');
+                openLightbox(img.src, img.alt);
+            });
+        });
+
+        // Закрытие лайтбокса по клику мимо картинки
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLightbox();
+            }
+        });
+
+        // Закрытие по клику на оверлей модалки
+        document.getElementById('contactModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Закрытие по Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLightbox();
+                closeModal();
+            }
+        });
+
+        // Плавный скролл для якорных ссылок
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

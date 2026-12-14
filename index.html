@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Портфолио дизайнера — Саша Медведева. Иллюстрации, типографика, композиция. 3 курс РГПУ им. А. И. Герцена.">
+    <title>Портфолио дизайнера</title>
+    <link rel="icon" href="images/ui/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/ui/favicon-32x32.png">
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Фоновые декорации -->
+    <div class="bg-decorations" aria-hidden="true">
+        <!-- Кристаллы -->
+        <div class="crystal crystal-1"></div>
+        <div class="crystal crystal-2"></div>
+        <div class="crystal crystal-3"></div>
+        <div class="crystal crystal-4"></div>
+        <div class="crystal crystal-5"></div>
+
+        <!-- Сердечки -->
+        <div class="heart heart-1">♥</div>
+        <div class="heart heart-2">♥</div>
+        <div class="heart heart-3">♥</div>
+        <div class="heart heart-4">♥</div>
+        <div class="heart heart-5">♥</div>
+
+        <!-- Звёздочки -->
+        <div class="star star-1">✦</div>
+        <div class="star star-2">✧</div>
+        <div class="star star-3">✦</div>
+        <div class="star star-4">✧</div>
+        <div class="star star-5">✦</div>
+        <div class="star star-6">✧</div>
+        <div class="star star-7">✦</div>
+        <div class="star star-8">✧</div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">портфолио<span>*</span></div>
+        <div class="header-info">
+            <strong>3 курс РГПУ им. А. И. Герцена</strong><br>
+            Информационные технологии в дизайне
+        </div>
+        <nav>
+            <a href="#works">Мои работы</a>
+            <a href="#about">Немного обо мне</a>
+            <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <h1>Создаю дизайн.</h1>
+            <p>Люблю превращать свои задумки в креативные работы.</p>
+            <div class="hero-buttons">
+                <a href="#works" class="btn btn-primary">Смотреть работы ↓</a>
+                <button class="btn btn-secondary" id="openModalBtn">Заказать дизайн ✦</button>
+            </div>
+        </section>
+
+        <!-- Works -->
+        <section class="works-section" id="works">
+            <div class="works-header">
+                <h2>Мои работы <span>15 проектов</span></h2>
+                <div class="works-nav">
+                    <button aria-label="Прокрутить влево" id="scrollLeftBtn">←</button>
+                    <button aria-label="Прокрутить вправо" id="scrollRightBtn">→</button>
+                </div>
+            </div>
+            <div class="works-slider" id="worksSlider">
+                <article class="work-card">
+                    <img src="images/products/alf2-mwlxupfx.webp" alt="Азбука" loading="lazy">
+                </article>
+                <article class="work-card">
+                    <img src="images/products/analiticheskiy-risunok-mwly0k20.webp" alt="Аналитический рисунок" loading="lazy">
+                </article>
+                <article class="work-card">
+                    <img src="images/products/frame-1-mwlxuprl.webp" alt="Кадры 01" loading="lazy">
+                </article>
+                <article class="work-card">
+                    <img src="images/products/frame-1-mwlxurfm.webp" alt="Кадры 02" loading="lazy">
+                </article>
+                <article class="work-card">
+                    <img src="images/products/frame-2-mwlxupdm.webp" alt="Кадры 03" loading="lazy">
+                </article>
+                <article class="work-card">
+                    <img src="images/products/frame-3.webp" alt="Кадры 04" loading="lazy">
+                </article>
+                <article class="work-card">
+                    <img src="images/products/group-1-mwlxup43.webp" alt="Композиция — группа 01" loading="lazy">
+                </article>
+                <article class="work-card">
+                    <img src="images/products/group-67-mwly6n8e.webp" alt="Композиция — группа 02" loading="lazy">
+                </article>
+                <article class="work-card">
+                    <img src="images/products/little-nightmares-mwly76pn.webp" alt="Little Nightmares" loading="lazy">
+                </article>
+                <article class="work-card">
+                    <img src="images/products/natyurmort-mwlxzm8s.webp" alt="Натюрморт" loading="lazy">
+                </article>
+                <article class="work-card">
+                    <img src="images/products/pere.webp" alt="Перерисовка" loading="lazy">
+                </article>
+                <article class="work-card">
+                    <img src="images/products/photo-2025-05-29-18-17-39-mwly05y7.webp" alt="Фото 01" loading="lazy">
+                </article>
+                <article class="work-card">
+                    <img src="images/products/sasha-medvedeva-itvd.webp" alt="ITVD 1-2" loading="lazy">
+                </article>
+                <article class="work-card">
+                    <img src="images/products/1.webp" alt="Работа 01" loading="lazy">
+                </article>
+                <article class="work-card">
+                    <img src="images/products/2.webp" alt="Работа 02" loading="lazy">
+                </article>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section class="about-section" id="about">
+            <h2>Дизайн и немного<br>обо мне.</h2>
+            <div class="about-text">
+                <p>Учусь на 3 курсе РГПУ им. А. И. Герцена по направлению «Информационные технологии в дизайне». Пробую разные приёмы, работаю с цветом, композицией и типографикой.</p>
+                <p class="highlight">А ещё я люблю вязать. Мне нравится, когда из отдельных петель постепенно складывается что-то цельное.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <span>Портфолио дизайнера · 2026</span>
+        <a href="#works">К работам</a>
+        <span>Сайт сделан с ♥</span>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="contactModal">
+        <div class="modal">
+            <button class="modal-close" aria-label="Закрыть окно" id="closeModalBtn">✕</button>
+            <h3>Связаться со мной</h3>
+            <p>Хотите заказать дизайн или иллюстрацию? Напишите мне любым удобным способом!</p>
+
+            <div class="contact-item">
+                <div class="contact-icon">✉</div>
+                <div class="contact-info">
+                    <div class="label">Email</div>
+                    <div class="value">design.studio@mail.ru</div>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">💬</div>
+                <div class="contact-info">
+                    <div class="label">Telegram</div>
+                    <div class="value">@creative_designer</div>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">📱</div>
+                <div class="contact-info">
+                    <div class="label">Телефон</div>
+                    <div class="value">+7 (999) 123-45-67</div>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">🎨</div>
+                <div class="contact-info">
+                    <div class="label">Behance</div>
+                    <div class="value">behance.net/creative-design</div>
+                </div>
+            </div>
+
+            <button class="modal-order-btn" id="modalOrderBtn">Отлично, напишу! ✦</button>
+        </div>
+    </div>
+
+    <!-- Лайтбокс для просмотра работ -->
+    <div class="lightbox-overlay" id="lightbox">
+        <button class="lightbox-close" aria-label="Закрыть просмотр" id="closeLightboxBtn">✕</button>
+        <img src="" alt="" id="lightboxImg">
+    </div>
+
+    <script src="js/gsap.min.js"></script>
+    <script src="js/ScrollTrigger.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
